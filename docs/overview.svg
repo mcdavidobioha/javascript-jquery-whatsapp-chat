@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 872 215" role="img" aria-labelledby="title caption" font-family="system-ui,sans-serif">
+  <title id="title">How the WhatsApp handoff works</title>
+  <desc id="caption">The website prepares a draft. WhatsApp handles delivery.</desc>
+  <rect width="872" height="215" rx="16" fill="#101a26"/>
+  <text x="32" y="55" fill="#fff" font-size="28" font-weight="700">How the WhatsApp handoff works</text>
+  
+  <rect x="32" y="82" width="243" height="79" rx="12" fill="#182b3c" stroke="#436274"/>
+  <text x="47" y="113" fill="#95f0ce" font-size="18" font-weight="700">Website</text>
+  <text x="47" y="138" fill="#dbe8f0" font-size="13">Open the contact widget</text>
+  <path d="M283 121h20m-5-5 5 5-5 5" stroke="#95f0ce" stroke-width="2" fill="none"/>
+  <rect x="314" y="82" width="243" height="79" rx="12" fill="#182b3c" stroke="#436274"/>
+  <text x="329" y="113" fill="#95f0ce" font-size="18" font-weight="700">Draft</text>
+  <text x="329" y="138" fill="#dbe8f0" font-size="13">Enter name, subject, and message</text>
+  <path d="M565 121h20m-5-5 5 5-5 5" stroke="#95f0ce" stroke-width="2" fill="none"/>
+  <rect x="596" y="82" width="243" height="79" rx="12" fill="#182b3c" stroke="#436274"/>
+  <text x="611" y="113" fill="#95f0ce" font-size="18" font-weight="700">WhatsApp</text>
+  <text x="611" y="138" fill="#dbe8f0" font-size="13">Review and send the draft</text>
+  <text x="32" y="192" fill="#bed1de" font-size="14">The website prepares a draft. WhatsApp handles delivery.</text>
+</svg>

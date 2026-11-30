@@ -2,6 +2,8 @@
 
 A floating contact widget for an HTML page. A visitor enters their name, subject, and message, then the widget opens WhatsApp with a draft. The visitor must send it in WhatsApp; the widget has no backend or chat inbox.
 
+![Flow from the webpage widget to a draft in WhatsApp](docs/overview.svg)
+
 ## Quick start
 
 Copy `whatsapp-chat.css` and `whatsapp-chat.js` into your site. Load Bootstrap CSS for the form styling and jQuery before the widget script. Call `startchat()` once per page with your WhatsApp number in international format, using digits only.
