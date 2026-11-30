@@ -30,6 +30,8 @@ Open the page, click the floating icon, fill in all three fields, and select **S
 - The current implementation uppercases the draft and does not fully URL-encode it. Encode the message before using the widget with arbitrary visitor input.
 - The “Typically replies in seconds” label is static copy, not a live status. Edit it to reflect your actual response time.
 
+Looking for the React version? See the separate [WhatsApp Chat Widget for React](https://github.com/mcdavidobioha/typescript-whatsapp-chat-widget-react) repository.
+
 ## License
 
 [MIT](LICENSE).
