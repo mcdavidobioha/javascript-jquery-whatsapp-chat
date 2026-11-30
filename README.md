@@ -1,35 +1,57 @@
-# jQuery WhatsApp Chat
+# WhatsApp Chat Widget for React
 
-A floating contact widget for an HTML page. A visitor enters their name, subject, and message, then the widget opens WhatsApp with a draft. The visitor must send it in WhatsApp; the widget has no backend or chat inbox.
+A floating contact form for React 18 and 19. It collects a name, subject, and message, then opens a draft in WhatsApp so the visitor can review and send it. The widget needs no backend and uses no jQuery, Bootstrap, or WhatsApp API key.
 
-![Flow from the webpage widget to a draft in WhatsApp](docs/overview.svg)
+![React demo with the contact form open](docs/widget-preview.png)
 
-## Quick start
+## Install
 
-Copy `whatsapp-chat.css` and `whatsapp-chat.js` into your site. Load Bootstrap CSS for the form styling and jQuery before the widget script. Call `startchat()` once per page with your WhatsApp number in international format, using digits only.
+The npm package is prepared for its first release. Until it is published, use the local demo below.
 
-```html
-<!-- In <head> -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="whatsapp-chat.css">
-
-<!-- Before </body> -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="whatsapp-chat.js"></script>
-<script>
-  startchat('12025550123'); // Example only — replace with your own number.
-</script>
+```sh
+npm install whatsapp-chat-widget-react
 ```
 
-Open the page, click the floating icon, fill in all three fields, and select **Start Chat**. Your browser must allow the WhatsApp window to open.
+```tsx
+import { WhatsAppChat } from 'whatsapp-chat-widget-react';
+import 'whatsapp-chat-widget-react/styles.css';
 
-## Before using it on a live site
+export default function App() {
+  return (
+    <WhatsAppChat
+      phoneNumber="+12025550123"
+      title="How can we help?"
+    />
+  );
+}
+```
 
-- The original avatar is not bundled. Provide an image at `core/assets/img/chat/latte.jpeg` relative to the page, or change the path in `whatsapp-chat.js`.
-- The stylesheet loads icons and the chat background from external URLs. It also includes some global Bootstrap style overrides; check how it looks alongside your existing buttons.
-- The current implementation uppercases the draft and does not fully URL-encode it. Encode the message before using the widget with arbitrary visitor input.
-- The “Typically replies in seconds” label is static copy, not a live status. Edit it to reflect your actual response time.
+Replace the example with a WhatsApp-enabled number that includes its country code. Import the stylesheet once, such as in your application entry point or root Next.js layout.
+
+| Prop | Meaning | Default |
+| --- | --- | --- |
+| `phoneNumber` | International number of 7–15 digits, with an optional leading `+`. Omit spaces, dashes, and local dialing prefixes. | Required |
+| `title` | Heading inside the form | `Contact us` |
+| `buttonLabel` | Text for the floating launcher | `Chat on WhatsApp` |
+| `position` | `bottom-right` or `bottom-left` | `bottom-right` |
+
+The form encodes punctuation, emoji, and line breaks before handing the draft to `wa.me`. The widget does not store the form data or send the message itself. The package exports ESM and includes TypeScript declarations.
+
+## Run the demo or check the npm package
+
+Use Node.js 20.19+ (20.x) or 22.12+ for the development tools.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm pack --dry-run
+```
+
+## Original jQuery widget
+
+The original `whatsapp-chat.js` and `whatsapp-chat.css` remain at the repository root. See the [legacy instructions](docs/jquery.md) for existing sites.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). This project is not affiliated with WhatsApp.
